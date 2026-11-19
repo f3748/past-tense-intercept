@@ -355,6 +355,9 @@ const soundButton = byId("sound");
 const transition = byId("flight-transition");
 const W = 480;
 const H = 700;
+const MAX_TARGETS = 2;
+const MIN_WORD_GAP = 1.3;
+const COLLISION_DISTANCE = 20;
 const launchDuration = 1.42;
 const waveBreak = 1.75;
 const ship = { x: W / 2, y: H - 62 };
@@ -531,6 +534,9 @@ function chooseWord() {
   }
   const revisit = state.requeue.findIndex(compatible);
   if (revisit >= 0) return state.requeue.splice(revisit, 1)[0];
+  const preferredLength = 3 + Math.ceil(state.wave / 2);
+  const preferred = state.deck.findIndex(word => word[1][0].length <= preferredLength && compatible(word));
+  if (preferred >= 0) return state.deck.splice(preferred, 1)[0];
   const ready = state.deck.findIndex(compatible);
   if (ready >= 0) return state.deck.splice(ready, 1)[0];
   if (state.deck.length) return null;
@@ -538,15 +544,18 @@ function chooseWord() {
   return chooseWord();
 }
 
+function canDeploy() {
+  return state.t >= state.nextAt && state.live.length < MAX_TARGETS;
+}
+
 function addTarget() {
-  if (!state.toSpawn || state.live.length >= 7) return;
+  if (!state.toSpawn || !canDeploy()) return;
   const word = chooseWord();
   if (!word) return;
   const side = state.used.size % 2 === 0 ? -1 : 1;
   const reach = 58 + Math.random() * 109;
   deploy(word, W / 2 + side * reach, 73);
   state.toSpawn--;
-  state.nextAt = state.t + Math.max(.66, 1.57 * Math.pow(.915, state.wave - 1));
 }
 
 function deploy(word, x, y, small = false) {
@@ -560,14 +569,17 @@ function deploy(word, x, y, small = false) {
   typed.className = "typed";
   node.append(label, typed);
   targets.append(node);
+  const flightTime = word[1].some(form => form.length >= 7) ? 11 : 8;
   const target = {
     word, node, typedLabel: typed, typed: "", x, y, angle: 0, pending: 0, finished: false,
     activeAt: -10, hitAt: -10, errorAt: -10, firedAt: -10, drift: Math.random() * 5,
     large: !small && !state.practice && state.wave >= 3 && word[1][0].length >= 5,
-    small, nextLaunch: state.t + 4.8
+    small, nextLaunch: state.t + 4.8,
+    speedLimit: (ship.y - COLLISION_DISTANCE - y) / flightTime
   };
   state.live.push(target);
   state.used.add(word[0]);
+  state.nextAt = state.t + Math.max(MIN_WORD_GAP, 1.57 * Math.pow(.915, state.wave - 1));
   positionLabel(target);
 }
 
@@ -696,20 +708,21 @@ function pilot(dt) {
     const dx = ship.x - target.x;
     const dy = ship.y - target.y;
     const length = Math.max(1, Math.hypot(dx, dy));
-    let speed = Math.min(104, 49 + 4 * (state.wave - 1)) * (target.large ? .86 : target.small ? 1.34 : 1);
+    const waveSpeed = Math.min(68, 49 + 4 * (state.wave - 1));
+    let speed = Math.min(target.speedLimit, waveSpeed * (target.large ? .86 : target.small ? 1.34 : 1));
     if (state.t - target.hitAt < .105) speed *= .38;
     target.angle = Math.atan2(-dx, dy) * .52;
     target.x += (dx / length * .88 + Math.sin(state.t * 1.3 + target.drift) * .12) * speed * dt;
     target.y += Math.max(.7, dy / length) * speed * dt;
     positionLabel(target);
-    if (target.large && !target.finished && target.y < ship.y - 185 && state.t >= target.nextLaunch && state.live.length < 6) {
+    if (target.large && !target.finished && target.y < ship.y - 185 && state.t >= target.nextLaunch && canDeploy()) {
       const pair = state.deck.findIndex(word => word[1].every(form => form.length <= 4) && compatible(word));
       if (pair >= 0) {
         deploy(state.deck.splice(pair, 1)[0], target.x, target.y + 54, true);
         target.nextLaunch = state.t + 6;
       }
     }
-    if (distance(target, ship) < 20) {
+    if (distance(target, ship) < COLLISION_DISTANCE) {
       state.failed.set(target.word[0], target.word);
       state.impacts.push({kind: "burst", x: ship.x, y: ship.y, life: .75, born: state.t, seed: .45, word: ""});
       state.shake = reduced.matches ? 0 : state.t + .4;
@@ -736,7 +749,7 @@ function update(dt) {
     }
     return;
   }
-  if (state.t >= state.nextAt) addTarget();
+  addTarget();
   updateShots(dt);
   pilot(dt);
   if (mode === "play" && !state.toSpawn && !state.live.length) {
