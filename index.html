@@ -68,7 +68,8 @@ button:disabled { opacity: .43; cursor: default; }
 .pulse { color: var(--amber); }
 .pulse b { color: var(--ink); font-size: .81rem; margin-left: 5px; }
 .target {
-  position: absolute; left: 0; top: 0; text-align: center; transform-origin: 50% 0; white-space: nowrap;
+  position: absolute; left: 0; top: 0; text-align: center; transform-origin: 50% 0;
+  width: max-content; max-width: calc(100% - 12px); overflow-wrap: anywhere;
 }
 .target .base {
   display: inline-block; padding: 0 7px 1px; color: #fff;
@@ -163,7 +164,7 @@ button:disabled { opacity: .43; cursor: default; }
 .boot-foot p { margin: 0; color: var(--muted); }
 .boot-foot button { font-size: .77rem; min-height: 34px; }
 .overlay {
-  z-index: 4; display: grid; align-items: center; padding: clamp(13px, 4.8vw, 32px);
+  z-index: 4; display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); align-items: center; padding: clamp(13px, 4.8vw, 32px);
   background: linear-gradient(180deg, #080a19a0, #100c2850, #07081acc);
 }
 .overlay-card {
@@ -428,7 +429,7 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
   .cabinet { margin: 0 auto; padding: 0; }
   .field { min-height: 0; height: calc(100svh - 2px); }
   .cabinet.with-keyboard { width: min(100%, 410px); height: 100svh; gap: 0; }
-  .with-keyboard .field { width: min(100%, max(220px, calc(69svh - 97px))); justify-self: center; }
+  .with-keyboard .field { width: 100%; }
   .with-keyboard .touch-pad { padding-block: 3px; }
   .touch-letters { gap: 3px; }
   .hud { gap: 7px; padding: 4px 6px; }
@@ -466,7 +467,7 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 }
 .target.rescue .base { box-shadow:0 0 12px #31ffce48; outline:1px solid #99ffecaa; }
 .target.rescue::before {
-  content:"夺回护盾";display:block;position:absolute;top:-58px;left:50%;transform:translateX(-50%);
+  content:"夺回护盾";display:block;position:absolute;top:var(--badge-offset, -58px);left:50%;transform:translateX(-50%);white-space:nowrap;
   font-size:.72rem;line-height:1.6;color:#9affed;text-shadow:0 0 6px #103846;
 }
 .target.rescue.is-finishing::before { visibility:hidden; }
@@ -513,6 +514,18 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 #relaunch:focus { outline:none; }
 #relaunch:focus-visible { box-shadow:0 0 20px #7bf3e15c; }
 #course-return { display:inline-flex;align-items:center; min-height:36px; color:var(--ice);font-size:.85rem; text-underline-offset:4px; }
+#course-return.result-link {
+  padding: 9px 15px; min-height: 43px; margin-bottom: 13px;
+  color: #10152c; background: linear-gradient(105deg, #ded4ff, #a8f7ec);
+  border-radius: 5px; font-weight: 750; text-decoration: none;
+}
+#course-return.result-link::after { content: " →"; margin-left: 11px; }
+#course-return.result-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.overlay-card:has(.result-link) #start { background: #282443; box-shadow: none; color: var(--ink); border-color: var(--line); }
+.overlay-card:has(.result-link) .keys { display: none; }
+.overlay-card .actions #sound:not(:first-child) { padding-inline: 6px; }
+.review li { overflow-wrap: anywhere; max-width: 100%; }
+.review ul { max-height: min(26svh, 180px); overflow-y: auto; }
 #rescue-result { color:var(--ice); font-weight:650; }
 #flight-progress {height:3px;display:block;background:#ddd2ff3a;margin-top:12px;}
 #flight-progress i {display:block;height:100%;background:var(--ice);box-shadow:0 0 9px #83ffeac4;}
@@ -548,6 +561,35 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 @media (max-height: 520px) {
   .voice-buttons button { min-height: 38px; }
   .voice-pad p { margin-bottom: 3px; }
+  .hud { gap: 6px; padding: 4px; }
+  .hud .counter { min-width: 0; }
+  .hud .counter strong { font-size: .82rem; }
+  .hud .counter span { font-size: .67rem; }
+  .with-keyboard .target .base { font-size: 17px; }
+  .with-keyboard .target .typed { font-size: 12px; }
+  .overlay:not(.title-menu), .overlay:not(.title-menu) .overlay-card { padding: 10px; }
+  .overlay:not(.title-menu) h1 { font-size: 24px; }
+  .overlay:not(.title-menu) p { font-size: .83rem; margin-block: 6px; }
+  .repair-panel { padding: 20px 10px 8px; }
+  .repair-core { gap: 3px; }
+  .repair-emblem { height: 38px; transform: scale(.65); }
+  .repair-core h2, #repair-help { margin: 3px 0; }
+  #repair-answers div { font-size: min(var(--answer-size), 10svh); }
+  #repair-base { font-size: 18px; }
+  #repair-help { font-size: .8rem; }
+  #relaunch { padding: 6px 16px; }
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 520px) {
+  .cabinet.with-keyboard {
+    width: min(900px, calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    grid-template-columns: minmax(0, .9fr) minmax(300px, 1.1fr);
+    grid-template-rows: minmax(0, 1fr); gap: 5px;
+  }
+  .with-keyboard .touch-pad { align-self: center; padding-block: 10px; }
+  .touch-letters { --gap: 3px; gap: 6px; }
+  .touch-letters button { min-height: clamp(44px,14svh,60px); font-size: 18px; }
+  .touch-letters .touch-action { font-size: .72rem; }
+  .with-keyboard .setup-actions { margin-top: 4px; gap: 10px; }
 }
 </style>
 <!-- Offline English word forms. Adapted from Simple English Wiktionary contributors
@@ -7108,7 +7150,7 @@ function arrangeWaves(pool, firstWave, sizes) {
   while (deck.length) {
     const wave = firstWave + waves.length;
     let count = sizes?.[waves.length] ?? Math.min(deck.length, 3 + wave, 11);
-    if (!sizes && deck.length === count + 1 && count > 4) count--;
+    if (!sizes && deck.length === count + 1 && (count > 4 || !opening.length)) count--;
     waves.push(deck.splice(0, count));
   }
   // Bring familiar words back between new ones so the player has to choose the pattern.
@@ -7136,6 +7178,7 @@ function makeWavePlan(pool, firstWave = 1) {
 }
 
 function stageName(wave) {
+  if (courseSession && !state.practice) return courseRoute === "review" ? "复习" : "本课";
   if (state.grade < 0) return state.practice ? "复练" : "自选";
   if (wave <= 5) return stageNames[0];
   if (wave <= 9) return stageNames[1];
@@ -7187,14 +7230,23 @@ function reportToCourse() {
   const recovered = [...state.recovered].map(word => word[0]).join(",");
   const query = new URLSearchParams({ clean: [...clean].join(","), retry: [...retry].join(","), recovered, run });
   setCourseLink(courseRoute + "?" + query);
+  return { clean: clean.size, attempted: clean.size + retry.size };
+}
+
+function rangeProgress() {
+  if (state.grade >= 0 && state.wave > 13) {
+    return { label: "本波", count: state.clears - state.waveStart, total: state.waveSize };
+  }
+  const total = state.grade < 0 ? state.pool.length : stagePools[state.wave <= 5 ? 0 : state.wave <= 9 ? 1 : 2].length;
+  return { label: stageName(state.wave), count: state.completed.size, total };
 }
 
 function updateHud() {
   byId("wave").textContent = waveNumber(state.wave) + (state.totalWaves ? "/" + waveNumber(state.totalWaves) : "");
   byId("score").textContent = String(state.score);
-  byId("range-label").textContent = stageName(state.wave) + " · 已拼";
-  const range = state.grade < 0 ? state.pool.length : stagePools[state.wave <= 5 ? 0 : state.wave <= 9 ? 1 : 2].length;
-  byId("range-count").textContent = state.completed.size + "/" + range;
+  const range = rangeProgress();
+  byId("range-label").textContent = range.label + " · 已拼";
+  byId("range-count").textContent = range.count + "/" + range.total;
   const meter = byId("shield-meter");
   meter.setAttribute("aria-label", "护盾 " + state.shields + " 格");
   Array.from(meter.children).forEach((cell,i) => cell.classList.toggle("empty", i >= state.shields));
@@ -7219,6 +7271,11 @@ function setMode(next) {
   const launching = next === "launch";
   const keyboard = touchMode && !["ready", "setup", "over"].includes(next);
   const canSetup = next === "ready" || next === "over";
+  if (state && state.touch !== touchMode) {
+    state.touch = touchMode;
+    for (const target of state.live) target.speedLimit = speedLimit(target.word, target.spawnY);
+    if (touchMode) state.nextAt = Math.max(state.nextAt, state.t + 1.8);
+  }
   cabinet.classList.toggle("with-keyboard", keyboard);
   cabinet.dataset.input = touchMode ? "touch" : "physical";
   touchPad.hidden = !keyboard;
@@ -7230,6 +7287,7 @@ function setMode(next) {
   overlay.classList.toggle("is-departing", titleDeparture);
   overlay.inert = titleDeparture;
   overlay.hidden = !["ready", "paused", "over"].includes(next) && !titleDeparture;
+  if (next === "over" || next === "paused") overlay.querySelector(".overlay-card").scrollTop = 0;
   byId("boot").hidden = next !== "boot";
   byId("repair").hidden = next !== "repair";
   byId("end-sortie").hidden = next !== "paused";
@@ -7292,6 +7350,12 @@ function acceptText() {
   renderPool();
 }
 
+function clearDraft() {
+  planText.value = "";
+  draftWords.clear();
+  draftIssues.clear();
+}
+
 function readPool(value) {
   try {
     const entries = JSON.parse(value);
@@ -7336,6 +7400,7 @@ function restorePool() {
 function savePool(pool) {
   selectedWords = pool;
   setCourseLink(courseRoute);
+  byId("course-return").classList.remove("result-link");
   try {
     if (pool) localStorage.setItem(poolStorageKey, JSON.stringify(pool));
     else localStorage.removeItem(poolStorageKey);
@@ -7371,10 +7436,8 @@ function showPlanSummary() {
 function openPlan(keepDraft = false) {
   planReturn = mode;
   if (!keepDraft) {
-    draftWords.clear();
-    draftIssues.clear();
+    clearDraft();
     for (const entry of selectedWords || []) draftWords.set(entry[0], entry);
-    planText.value = "";
   }
   renderPool();
   setMode("setup");
@@ -7512,7 +7575,7 @@ function renderPool() {
     return existing?.dataset.kind === issue.kind ? existing : issueCard(base, issue);
   }));
   byId("pool-count").textContent = draftWords.size ? "已选 " + poolSummary([...draftWords.values()]) : "已选 0 个词";
-  byId("pool-clear").hidden = !draftWords.size && !draftIssues.size;
+  byId("pool-clear").hidden = !draftWords.size && !draftIssues.size && !planText.value.trim();
   const chips = Array.from(draftWords, ([base, [, forms, meaning]]) => {
     const label = (meaning ? base + "（" + meaning + "）" : base) + " → " + forms.join(" / ");
     const chip = poolButton(label, () => {
@@ -7530,6 +7593,7 @@ function renderPool() {
   markBankSelections();
   byId("plan-start").textContent = draftIssues.size && draftWords.size
     ? "用已选的 " + draftWords.size + " 个词开始" : "开始这局";
+  byId("make-link").textContent = draftIssues.size ? "确认剩余 " + draftIssues.size + " 词" : "生成练习链接";
 }
 
 function poolForAction() {
@@ -7568,18 +7632,19 @@ function scanBank(now) {
 
 function startGame(review = null) {
   if (!review) setCourseLink(courseRoute);
+  byId("course-return").classList.remove("result-link");
   const launchFromY = mode === "ready" ? titleShipY() : H + 72;
   targets.replaceChildren();
   let pool = review || selectedWords || words;
   if (courseSession && !review) {
     pool = pool.flatMap(word => word[0] === "be"
-      ? [["be", ["was"], "I"], ["be", ["were"], "they"]] : [word]);
+      ? [["be", ["was"], "主语 I"], ["be", ["were"], "主语 they"]] : [word]);
   }
   const waves = makeWavePlan(pool);
   state = {
     wave: 0, score: 0, hits: 0, errors: 0, streak: 0, best: 0, pulses: 3, t: 0,
     aim: 0, kick: 0, shake: 0, flash: 0, miss: 0, live: [], shots: [], impacts: [],
-    locked: null, spawned: 0, failed: new Set(),
+    locked: null, released: null, spawned: 0, failed: new Set(),
     shields: 2, rescues: new Map(), recovered: new Set(), collisions: new Set(), clears: 0,
     completed: new Set(), rechecks: new Set(), grade: gradeForPool(pool), seen: new Set(),
     pool, waves, totalWaves: review || selectedWords ? waves.length : 0,
@@ -7622,6 +7687,8 @@ function nextWave() {
   state.aim = 0;
   if (!state.waves.length) state.waves = makeWavePlan(state.pool, state.wave);
   state.plan = state.waves.shift();
+  state.waveStart = state.clears;
+  state.waveSize = state.plan.length;
   state.nextAt = state.t + .08;
   updateHud();
 }
@@ -7664,6 +7731,13 @@ function addTarget() {
   deploy(word, W / 2 + side * reach, state.rescues.has(word) ? 110 : 73);
 }
 
+function speedLimit(word, y) {
+  const length = Math.max(...word[1].map(form => form.length));
+  const base = state.touch ? (length >= 7 ? 16 : 12) : (length >= 7 ? 11 : 8);
+  const seconds = base + Math.max(0, length - 10) * (state.touch ? .7 : .45);
+  return (ship.y - COLLISION_DISTANCE - y) / seconds;
+}
+
 function deploy(word, x, y, small = false) {
   const node = document.createElement("div");
   const rescue = state.rescues.has(word);
@@ -7683,29 +7757,60 @@ function deploy(word, x, y, small = false) {
   typed.className = "typed";
   node.append(label, typed);
   targets.append(node);
-  const answerLength = Math.max(...word[1].map(form => form.length));
-  const longWord = answerLength >= 7;
-  const baseTime = state.touch ? (longWord ? 16 : 12) : (longWord ? 11 : 8);
-  const flightTime = baseTime + Math.max(0, answerLength - 10) * (state.touch ? .7 : .45);
   const target = {
     word, rescue, node, typedLabel: typed, typed: "", x, y, angle: 0, pending: 0, finished: false,
     activeAt: -10, hitAt: -10, errorAt: -10, firedAt: -10, drift: Math.random() * 5,
     large: !rescue && !small && !state.totalWaves && state.wave >= 3 && word[1][0].length >= 5,
     small, nextLaunch: state.t + 4.8,
-    speedLimit: (ship.y - COLLISION_DISTANCE - y) / flightTime
+    spawnY: y, spawnX: x, speedLimit: speedLimit(word, y)
   };
   state.live.push(target);
   state.spawned++;
   state.nextAt = state.t + Math.max(state.touch ? 1.8 : MIN_WORD_GAP, 1.57 * Math.pow(.915, state.wave - 1));
-  positionLabel(target);
+  positionLabels();
 }
 
-function positionLabel(target) {
+function positionLabels() {
+  if (!state.live.length) return;
   const width = field.clientWidth;
-  const half = target.node.offsetWidth / 2 + 5;
-  const x = Math.min(width - half, Math.max(half, target.x / W * width));
-  target.node.style.transform = "translate3d(" + x + "px,"
-    + ((target.y + 18) / H * field.clientHeight) + "px,0) translateX(-50%)";
+  const height = field.clientHeight;
+  const top = byId("hud").offsetHeight;
+  const badge = height < 510 ? 40 : 58;
+  const boxes = state.live.map(target => {
+    const w = target.node.offsetWidth, h = target.node.offsetHeight;
+    const minTop = top + (target.rescue ? badge : 0);
+    const x = Math.max(6, Math.min(width - w - 6, target.x / W * width - w / 2));
+    const y = Math.max(minTop, Math.min(height - h - 5, (target.y + 18) / H * height));
+    return {target, w, h, x, y, minTop};
+  });
+  // The two flight paths converge at the ship. Keep the text readable
+  // without changing either enemy's arrival time or hit position.
+  if (boxes.length === 2) {
+    const [a,b] = boxes;
+    const near = a.y < b.y + b.h + 6 + (a.target.rescue ? badge : 0)
+      && b.y < a.y + a.h + 6 + (b.target.rescue ? badge : 0);
+    if (near && a.x < b.x + b.w + 8 && b.x < a.x + a.w + 8) {
+      const [left,right] = a.target.spawnX <= b.target.spawnX ? [a,b] : [b,a];
+      if (left.w + right.w + 20 <= width) {
+        const middle = Math.min(width - right.w - 10, Math.max(left.w + 10, (left.x + left.w + right.x) / 2));
+        left.x = middle - left.w - 4;
+        right.x = middle + 4;
+      } else {
+        const [upper,lower] = a.target.y <= b.target.y ? [a,b] : [b,a];
+        const spacing = upper.h + 6 + (lower.target.rescue ? badge : 0);
+        upper.y = Math.max(upper.minTop, Math.min(upper.y, lower.y - spacing));
+        lower.y = Math.max(lower.y, upper.y + spacing);
+      }
+    }
+  }
+  for (const {target, x, y} of boxes) {
+    target.node.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    if (target.rescue) target.node.style.setProperty("--badge-offset", -badge + "px");
+    labelFeedback(target);
+  }
+}
+
+function labelFeedback(target) {
   target.node.classList.toggle("is-active", state.locked === target);
   target.node.classList.toggle("is-near", target.y > ship.y - 145);
   target.node.classList.toggle("is-error", state.t - target.errorAt < .13);
@@ -7713,13 +7818,19 @@ function positionLabel(target) {
   target.node.classList.toggle("is-finishing", target.finished);
 }
 
-function checkLetter(letter) {
+function checkLetter(letter, preferred = null) {
   if (mode !== "play" || state.clearUntil !== null) return;
   let target = state.locked;
   if (!target) {
-    const possible = state.live.filter(item => !item.finished && nextKeys(item).includes(letter));
-    target = possible.sort((a, b) => distance(a, ship) - distance(b, ship))[0];
+    const live = state.live.filter(item => !item.finished);
+    if (!live.length) return;
+    const possible = live.filter(item => nextKeys(item).includes(letter));
+    // A partial spelling can now share its next letter with a second target.
+    // Respect a deliberate switch before falling back to the closest one.
+    target = possible.includes(preferred) ? preferred : possible.sort((a, b) =>
+      Number(a === state.released) - Number(b === state.released) || distance(a, ship) - distance(b, ship))[0];
     if (target) {
+      state.released = null;
       state.locked = target;
       target.activeAt = state.t;
       byId("typing-help").textContent = "锁定 " + target.word[0];
@@ -7766,6 +7877,7 @@ function checkLetter(letter) {
 
 function release() {
   if (mode !== "play" || !state.locked) return;
+  state.released = state.locked;
   state.locked = null;
   playSfx("release");
   byId("typing-help").textContent = "已松开目标";
@@ -7846,7 +7958,10 @@ function showCorrection(target) {
     line.style.setProperty("--answer-size", Math.min(3.6, 25 / form.length) + "rem");
     answers.append(line);
   }
-  byId("repair-help").textContent = target.rescue
+  byId("repair-title").textContent = state.shields ? "护盾破裂" : "最后一格护盾已破裂";
+  byId("repair-help").textContent = !state.shields
+    ? "再撞一次就会结束。\n拼对这个词，夺回一格护盾。"
+    : target.rescue
     ? "再记一次。\n拼对这个词，夺回一格护盾。"
     : "它会带着护盾回来。\n到时拼出过去式，夺回护盾。";
   setMode("repair");
@@ -7877,8 +7992,8 @@ function collision(target) {
     if (other.finished) continue;
     other.y = Math.min(other.y, 135);
     other.nextLaunch = state.t + 4.8;
-    positionLabel(other);
   }
+  positionLabels();
   state.shake = 0;
   state.flash = 0;
   updateHud();
@@ -7965,7 +8080,6 @@ function pilot(dt) {
     target.angle = Math.atan2(-dx, dy) * .52;
     target.x += (dx / length * .88 + Math.sin(state.t * 1.3 + target.drift) * .12) * speed * dt;
     target.y += Math.max(.7, dy / length) * speed * dt;
-    positionLabel(target);
     if (target.large && !target.finished && target.y < ship.y - 185 && state.t >= target.nextLaunch && canDeploy()) {
       const pair = state.plan.findIndex(word => word[1].every(form => form.length <= 4) && compatible(word));
       if (pair >= 0) {
@@ -7978,6 +8092,7 @@ function pilot(dt) {
       return;
     }
   }
+  positionLabels();
 }
 
 function update(dt) {
@@ -8006,12 +8121,24 @@ function update(dt) {
 
 function finish(cleared, retired = false) {
   targets.replaceChildren();
-  reportToCourse();
+  const report = reportToCourse();
+  const courseLink = byId("course-return");
+  if (courseSession) {
+    byId("result").before(courseLink);
+    courseLink.classList.add("result-link");
+    if (report || state.practice) {
+      const destination = courseRoute === "review" ? "复习" : "本课";
+      courseLink.textContent = (state.practice ? "带首次成绩返回" : "带成绩返回") + destination;
+    }
+  }
   const completeTitle = courseSession ? "飞行练习完成" : "自选练习完成";
   byId("title").textContent = cleared ? (state.practice ? "复练完成" : completeTitle) : "拦截结束";
-  byId("description").textContent = cleared
+  const description = report
+    ? "独立拼对 " + report.clean + " / " + report.attempted + " 组。"
+    : cleared
     ? "已拼完 " + state.pool.length + " 个目标，共 " + state.totalWaves + " 波。"
-    : (retired ? "" : "护盾耗尽。") + "这次拼出了 " + state.completed.size + " 个目标。";
+    : "这次拼出了 " + state.clears + " 个目标。";
+  byId("description").textContent = (!cleared && !retired ? "护盾耗尽。" : "") + description;
   const result = byId("rescue-result");
   result.hidden = !state.collisions.size;
   result.textContent = "撞机的 " + state.collisions.size + " 个词里，后来拼对了 " + state.recovered.size + " 个。";
@@ -8194,9 +8321,10 @@ function renderTransition() {
     byId("flight-number").textContent = launching ? wave : cleared;
     byId("flight-note").textContent = launching
       ? stageName(state.wave) + "  ·  " + state.plan.length + " 个词" : wavePreview();
-    byId("flight-progress").firstElementChild.style.width = (state.completed.size / state.pool.length * 100) + "%";
+    const range = rangeProgress();
+    byId("flight-progress").firstElementChild.style.width = (range.count / range.total * 100) + "%";
     byId("flight-track").textContent = launching ? "" :
-      "已拼 " + state.completed.size + " / " + state.pool.length + "    +" + (state.score - state.waveScore) + " 分";
+      range.label + "已拼 " + range.count + " / " + range.total + "    +" + (state.score - state.waveScore) + " 分";
     transition.hidden = false;
   }
   const steady = reduced.matches;
@@ -8387,7 +8515,7 @@ function resize() {
   canvas.width = Math.max(1, Math.round(width * density));
   canvas.height = Math.max(1, Math.round(height * density));
   ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-  if (state) state.live.forEach(positionLabel);
+  if (state) positionLabels();
 }
 
 function frame(now) {
@@ -8480,6 +8608,7 @@ byId("use-free-play").addEventListener("click", () => {
 });
 byId("add-words").addEventListener("click", acceptText);
 planText.addEventListener("input", () => {
+  byId("pool-clear").hidden = !draftWords.size && !draftIssues.size && !planText.value.trim();
   byId("plan-link").hidden = true;
   byId("plan-feedback").textContent = "";
 });
@@ -8493,6 +8622,11 @@ byId("plan-form").addEventListener("submit", event => {
 });
 byId("make-link").addEventListener("click", () => {
   const pool = poolForAction();
+  if (draftIssues.size) {
+    byId("plan-feedback").textContent = "还有 " + draftIssues.size + " 个词待确认。请先选择拼法或跳过，再生成链接。";
+    byId("plan-issues").firstElementChild?.scrollIntoView({block: "center"});
+    return;
+  }
   if (!pool) return;
   const url = new URL(hosted ? location.pathname : "/past-tense-intercept/",
     hosted ? location.origin : "https://f3748.github.io");
@@ -8520,8 +8654,7 @@ byId("copy-plan").addEventListener("click", async () => {
   }
 });
 byId("pool-clear").addEventListener("click", () => {
-  draftWords.clear();
-  draftIssues.clear();
+  clearDraft();
   renderPool();
 });
 for (const tab of document.querySelectorAll(".pool-tabs button")) {
@@ -8535,9 +8668,8 @@ for (const tab of document.querySelectorAll(".pool-tabs button")) {
 const stageTitles = ["小学核心", "初中", "高中 · 四六级"];
 stagePools.forEach((bases, i) => {
   const button = poolButton(stageTitles[i], () => {
-    draftWords.clear();
+    clearDraft();
     for (const base of bases) {
-      draftIssues.delete(base);
       draftWords.set(base, index.get(base));
     }
     renderPool();
@@ -8595,8 +8727,10 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden && mode === "play") togglePause();
   syncMusic();
 });
+// Pasting another assignment in the same tab only changes the URL fragment.
+window.addEventListener("hashchange", () => location.reload());
 // Parse only spoken letter sequences. A recognized word by itself cannot clear a target.
-function spokenLetters(transcript) {
+function spokenLetters(transcript, continuing = false) {
   const names = {
     ay: "a", aye: "a", bee: "b", be: "b", cee: "c", see: "c", sea: "c",
     dee: "d", ee: "e", eff: "f", ef: "f", gee: "g", aitch: "h", haitch: "h",
@@ -8610,7 +8744,7 @@ function spokenLetters(transcript) {
     tokens.shift();
     tokens.pop();
   }
-  if (tokens.length < 2) return "";
+  if (tokens.length < 2 && !continuing) return "";
   let letters = "";
   for (const token of tokens) {
     if (token.length === 1) letters += token;
@@ -8680,7 +8814,8 @@ const speech = (() => {
 
   function submit(transcript) {
     cancel();
-    let letters = spokenLetters(transcript);
+    const live = state.live.filter(t => !t.finished);
+    let letters = spokenLetters(transcript, live.some(t => t.typed));
     if (!letters) {
       spoken.textContent = transcript
         ? "听到「" + transcript.slice(0, 24) + "」· 请分开念字母"
@@ -8688,10 +8823,16 @@ const speech = (() => {
       return;
     }
     spoken.textContent = "听到 " + letters.toUpperCase().split("").join(" ");
-    // A student can repeat the full spelling after a partial attempt.
-    if (state.locked && letters.startsWith(state.locked.typed)) letters = letters.slice(state.locked.typed.length);
+    // Accept either the remaining letters or a full restart of a partial answer.
+    const candidatesInPlay = state.locked ? [state.locked] : live;
+    const full = candidatesInPlay.find(t => candidates(t).includes(letters));
+    const target = full || candidatesInPlay.find(t => candidates(t).some(form => form === t.typed + letters))
+      || state.locked || live.find(t => nextKeys(t).includes(letters[0]));
+    if (target?.typed && (full || (letters.length > target.typed.length && letters.startsWith(target.typed) &&
+        !candidates(target).some(form => form.startsWith(target.typed + letters))))) {
+      letters = letters.slice(target.typed.length);
+    }
     if (!letters) return;
-    const target = state.locked || state.live.find(t => !t.finished && nextKeys(t).includes(letters[0]));
     if (target && candidates(target).some(form => letters.length > form.length - target.typed.length &&
         letters.startsWith(form.slice(target.typed.length)))) {
       spoken.textContent += " · 请核对多出的字母";
@@ -8702,7 +8843,7 @@ const speech = (() => {
     function fire() {
       if (mode !== "play" || state.clearUntil !== null) return cancel();
       const hits = state.hits;
-      checkLetter(letters[cursor++]);
+      checkLetter(letters[cursor++], target);
       if (state.hits === hits || !state.locked || cursor === letters.length) {
         speak.disabled = false;
         return;
