@@ -182,71 +182,113 @@ button:disabled { opacity: .43; cursor: default; }
   border-color: #e7d9ff; box-shadow: 0 0 15px #b695ff47;
 }
 .primary:hover { background: #e3d8ff; }
-.sound-icon { display: none; }
+/* The menu leaves a measured lane for the ship, including when the input mode changes. */
 .overlay.title-menu {
-  padding: 0;
-  background: linear-gradient(180deg, #0b0b2096, transparent 56%, #090918d9 100%);
+  padding: 0; background: linear-gradient(180deg, #0a0b1c70, transparent 45%, #07091dc2 100%);
 }
 .title-menu .overlay-card {
-  display: flex; flex-direction: column; justify-content: space-between; height: 100%;
+  display: flex; flex-direction: column; height: 100%; align-items: stretch; text-align: center;
   border: 0; background: transparent; box-shadow: none;
-  padding: clamp(20px, 6.6svh, 62px) clamp(24px, 9%, 44px) clamp(21px, 6svh, 56px);
+  padding: max(env(safe-area-inset-top),clamp(16px,6svh,54px)) clamp(14px,6%,29px) max(env(safe-area-inset-bottom),clamp(16px,5.5svh,44px));
 }
-.title-menu .overlay-heading {
-  width: fit-content; max-width: 100%;
-}
+.title-menu .overlay-heading, .title-menu .menu-controls { flex-shrink: 0; }
 .title-menu h1 {
-  font-size: clamp(36px, 8.5svh, 67px); line-height: .97;
-  font-weight: 820; letter-spacing: .09em;
-  color: #f2edff; text-shadow: 0 2px 21px #09051d80;
+  margin: 0; font-size: min(14.2vw, 8.1svh, 66px); line-height: 1.2;
+  font-weight: 950; letter-spacing: .045em; white-space: nowrap; color: #fff;
+  transform: skew(-9deg); text-shadow: 0 3px #7778b8, 0 5px #3b387a, 0 0 30px #8072f171;
 }
-.title-menu h1 span {
-  display: block; margin-top: .16em;
-  font-size: 1.36em; letter-spacing: .16em; color: #ffffff;
-}
+.title-menu h1 span { color: #b2fff5; text-shadow: 0 3px #4996a6, 0 5px #28507a, 0 0 24px #2f9de28c; }
+.runway, .flight-mark { display: none; }
+.title-menu .flight-mark { display: block; width: 65%; height: clamp(21px,4.3svh,36px); margin: 0 auto clamp(5px,1.4svh,13px); color: #aaecff; }
 .title-menu #description {
-  max-width: 19em; margin: clamp(13px, 3svh, 24px) 0 0;
-  color: #d9d5ee; font-size: clamp(.76rem, 3vw, .88rem); line-height: 1.65;
+  margin: clamp(11px,2.55svh,21px) 0 0; color: #f3f1ff; font-size: clamp(.88rem,3.9vw,1.05rem);
+  font-weight: 600; line-height: 1.55;
 }
-.title-menu .actions { gap: 13px; align-items: center; }
-.title-menu .actions button {
-  border-radius: 0; min-height: 44px; line-height: 1.25;
+.title-menu .practice-summary {
+  margin: 9px 0 0; color: var(--ice); font-size: clamp(.76rem,3.35vw,.88rem); letter-spacing: .02em;
+  font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums;
 }
-.title-menu .primary {
-  padding: 9px 14px;
-  border: 1px solid #beb1e966; border-left: 2px solid #d6c8f9;
-  background: #aa94df26;
-  color: #f5f0ff; box-shadow: none;
-  font-size: 1rem; letter-spacing: .08em;
+.title-menu .runway { display: block; flex: 1; min-height: 0; pointer-events: none; }
+.menu-controls .actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: stretch; }
+.menu-controls .actions > button { min-height: 44px; flex: 1; padding-inline: 5px; }
+.menu-controls #configure, .menu-controls #use-free-play, .plan-back { min-height: 40px; padding: 5px 2px; background: none; border: 0; color: #d5ceeb; font-size: .87rem; }
+.menu-controls #configure:hover, .menu-controls #use-free-play:hover, .plan-back:hover { color: white; }
+.menu-controls #configure svg { width: 18px; margin-right: 5px; vertical-align: -.2em; }
+.title-menu .menu-controls { display:grid; grid-template-columns: 1.55fr 1fr; align-items:center; gap: 12px 10px; }
+.title-menu .menu-controls > * { grid-column: 1 / -1; }
+.title-menu .actions, .title-menu .setup-actions { display: contents; }
+.title-menu #start, .title-menu #configure {
+  min-height: clamp(46px, 7svh, 58px); border-radius: 4px 12px 4px 12px;
+  font-size: clamp(.94rem,4.6vw,1.16rem); font-weight: 780; letter-spacing: .06em; padding: 6px;
 }
-.title-menu .primary::after {
-  content: "→"; margin-left: 11px; color: #d1c6f8;
+.title-menu #start {
+  background: linear-gradient(108deg,#89e5ed,#c9fff4); color: #0e2136; border-color: #dcfffe;
+  box-shadow: inset 0 -3px 0 #49a7bb80, 0 0 22px #62f9f733, 0 4px 12px #031228;
 }
-.title-menu .primary:hover { background: #aa94df42; }
-.title-menu #sound {
-  color: #d5cce9; border-color: transparent; background: none; padding-inline: 3px;
+.title-menu #start::after { content:""; display:inline-block; width:.74em; height:.78em; margin-left:.67em; background:currentColor; clip-path:polygon(0 0,28% 0,66% 50%,28% 100%,0 100%,38% 50%,0 0,40% 0,68% 0,100% 50%,68% 100%,40% 100%,75% 50%,40% 0); }
+.title-menu #configure { background: #272447d9; border: 1px solid #ae9cdcaf; color: #eeeaff; font-size: clamp(.87rem,4.2vw,1rem); }
+.title-menu #start:hover { background: #e0fffc; }
+.title-menu #configure:hover { background: #373361; border-color: var(--ice); }
+.title-menu :is(#start,#configure):active { transform: translateY(2px); }
+.menu-settings { display: flex; align-items: stretch; gap: 4px; }
+.title-menu .menu-settings { grid-column: 1/-1; justify-content: space-between; }
+.menu-settings button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 4px; min-height: 42px; font-size: clamp(.75rem,3.24vw,.87rem); line-height: 1.25;
+  color: #c1bfd8; background: transparent; border: 1px solid transparent; white-space: nowrap;
 }
-.title-menu #sound:hover { color: white; }
-.setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; margin-top: 8px; }
-.setup-actions button, .plan-back {
-  min-height: 36px; padding: 5px 2px; background: none; border: 0; color: var(--muted);
-  font-size: .81rem;
-}
-.setup-actions button:hover, .plan-back:hover { color: var(--ink); }
-#touch-mode[aria-pressed="true"] { color: var(--ice); }
-#touch-mode[aria-pressed="true"]::before { content: "✓ "; }
-.overlay .practice-summary {
-  width: fit-content; margin: 12px 0 0; padding: 4px 7px;
-  border-left: 2px solid var(--ice); background: #17142c9c;
-  color: var(--ice); font-size: .79rem;
-}
+.menu-settings button svg { width: 1.28em; height: 1.28em; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.menu-settings [aria-pressed="true"] { color: var(--ice); }
+.menu-settings [aria-pressed="true"] .if-off, .menu-settings [aria-pressed="false"] .if-on { display: none; }
+.menu-settings button:hover { background: #60587d3d; }
+.menu-settings button[aria-pressed="true"]:not(#sound) { background: #4abcc922; border-color: #6ae6d54d; }
+.menu-settings small { color: var(--lilac); font-size: .68rem; font-weight: 500; }
 [data-input="touch"] .overlay .keys { display: none; }
-.title-menu .sound-icon {
-  display: inline-block; width: 13px; height: 12px; margin-right: 5px; vertical-align: -1px;
-  background: currentColor; clip-path: polygon(0 33%, 25% 33%, 57% 0, 57% 100%, 25% 67%, 0 67%, 0 33%, 100% 50%, 76% 24%, 64% 34%, 82% 50%, 64% 67%, 76% 77%, 100% 50%);
-}
-.title-menu #sound[aria-pressed="false"] .sound-icon { opacity: .5; }
 .title-menu .keys { line-height: 1.55; }
+.title-menu .menu-controls > .keys { padding-top: 13px; margin-top: 0; border-top: 1px solid #cfc4ff36; }
+.title-menu .menu-controls:has(#course-return:not([hidden])) #use-free-play:not([hidden]) { grid-column: 1; justify-self: start; }
+.title-menu .menu-controls:has(#use-free-play:not([hidden])) #course-return { grid-column: 2; justify-self: end; }
+.title-menu #use-free-play { grid-column: 1/-1; }
+.title-menu #course-return { justify-content: center; }
+.title-menu .menu-controls .voice-note { margin: 0; text-wrap: pretty; }
+.overlay:not(.title-menu) .menu-settings { width: 100%; justify-content: space-between; }
+.overlay:not(.title-menu) .setup-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 11px; border-top: 1px solid #cfc4ff36; }
+.overlay:not(.title-menu) .menu-settings button { font-size: .78rem; }
+.overlay:not(.title-menu) .menu-settings small { display: none; }
+.overlay:not(.title-menu) .menu-controls #configure { order: 1; }
+.overlay:not(.title-menu) .menu-controls #use-free-play { order: 2; }
+[data-mode="over"] .overlay .keys { display: none; }
+[data-mode="over"] .totals { gap: 6px; margin-bottom: 13px; }
+[data-mode="over"] .totals div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 5px; justify-content: space-between; padding: 9px; }
+[data-mode="over"] .totals b { font-size: 1.07rem; }
+[data-mode="over"] .review ul { margin-bottom: 15px; }
+[data-mode="over"] .review li { padding: 5px 7px; }
+@media (max-width: 365px), (max-height: 520px) {
+  .menu-settings button, .overlay:not(.title-menu) .menu-settings button { font-size: .74rem; gap: 3px; padding: 2px; }
+  .menu-settings button svg { width: 1.14em; }
+  .menu-settings small { font-size: .6rem; }
+  .title-menu #description { font-size: .8rem; }
+  .title-menu .menu-controls { gap: 6px; }
+  .title-menu #description { text-wrap: balance; }
+  .title-menu .menu-controls > .keys { padding-top: 6px; font-size: .68rem; }
+  [data-mode="over"] .totals div { padding: 6px; }
+}
+@media (max-height: 670px) {
+  .title-menu .overlay-card { padding-block: max(17px,env(safe-area-inset-top)) max(11px,env(safe-area-inset-bottom)); }
+  .title-menu .practice-summary { margin-top: 4px; }
+  .title-menu .menu-controls { row-gap: 5px; }
+}
+@media (max-height: 520px) {
+  .title-menu .overlay-card { padding: 9px 5%; }
+  .title-menu .flight-mark { display:none; }
+  .title-menu h1 { font-size: 32px; }
+  .title-menu #description { margin-top: 5px; }
+  .title-menu .menu-controls { row-gap: 2px; }
+  .title-menu .keys { display: none; }
+  .title-menu #start, .title-menu #configure { min-height: 42px; }
+  .title-menu #use-free-play,.title-menu #course-return { min-height: 34px; }
+  .overlay:not(.title-menu) .menu-settings svg { display: none; }
+}
 .title-menu.is-departing {
   opacity: var(--title-opacity, 1); pointer-events: none;
   transform: translateY(var(--title-shift, 0px));
@@ -300,7 +342,7 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 .touch-letters .pulse { color: var(--amber); }
 .touch-action b { margin-left: 2px; font-size: .72rem; }
 #release span { display: block; font-size: 1.02rem; }
-[data-mode="paused"] .setup-actions button:not(#touch-mode):not(#speech-mode) { display: none; }
+[data-mode="paused"] .setup-actions > button { display: none; }
 .plan-panel {
   position: absolute; inset: 0; z-index: 4; overflow: auto; overscroll-behavior: contain;
   --gutter: clamp(14px, 4.8vw, 24px);
@@ -311,6 +353,7 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
   display: flex; flex-direction: column; min-height: 100%;
   padding: var(--gutter) var(--gutter) 12px;
 }
+.pool-library, .pool-selection { display: contents; }
 .pool-top, .pool-review {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
@@ -364,7 +407,7 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
   padding: 9px; text-align: left; font-size: .84rem; overflow-wrap: anywhere;
 }
 #pattern-options small {
-  display: flex; justify-content: space-between; gap: 4px; white-space: nowrap;
+  display: flex; min-width: 0; justify-content: space-between; gap: 4px; white-space: nowrap;
   font: .73rem var(--mono); color: #bdb7d7;
 }
 #pattern-options small span { overflow: hidden; text-overflow: ellipsis; }
@@ -381,9 +424,13 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 .pool-entry button { flex-shrink: 0; }
 .pool-heading { margin: 0; min-height: 40px; line-height: 40px; color: var(--ink); font-size: .92rem; }
 #pool-clear { background: transparent; border: none; padding: 4px; font-weight: 500; }
-.pool-chips { max-height: clamp(95px, calc(100svh - 587px), 210px); margin: 0 -3px 6px; }
+.pool-chips {
+  margin: 0 -3px 6px; max-height: 80px;
+  /* Each single-line row occupies 34px plus its 6px gap. */
+  max-height: round(down, clamp(80px, 100svh - 587px, 200px), 40px);
+}
 @media (min-width: 561px) {
-  .pool-chips { max-height: clamp(95px, calc(100svh - 615px), 178px); }
+  .pool-chips { max-height: round(down, clamp(80px, 100svh - 615px, 160px), 40px); }
 }
 .pool-chip {
   padding: 5px 8px; min-height: 34px; color: var(--ice); font: .8rem/1.45 var(--mono);
@@ -395,7 +442,11 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 .pool-issue button { min-height: 36px; padding: 4px 8px; font-size: .79rem; }
 .pool-options { display: flex; flex-wrap: wrap; gap: 5px; }
 .pool-issue .pool-dismiss { color: var(--muted); border-color: transparent; background: transparent; }
-.pool-footer { margin-top: auto; padding: 10px 0; }
+.pool-footer { position: sticky; bottom: 0; margin-top: auto; padding: 10px 0; }
+.pool-footer::before {
+  content: ""; position: absolute; inset: 0 calc(0px - var(--gutter)); z-index: -1;
+  background: linear-gradient(transparent, #100e22 10px);
+}
 .pool-footer .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .pool-footer .actions button { padding-inline: 5px; min-height: 46px; }
 #plan-feedback { margin: 0 0 8px; color: var(--amber); font-size: .82rem; }
@@ -414,9 +465,39 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
   #stage-options button { min-height: 44px; }
   .bank-view p { margin: 8px 0; }
   .pool-entry { margin-block: 10px 3px; }
-  .pool-footer {
-    position: sticky; bottom: 0; background: linear-gradient(transparent, #100e22 10px);
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 520px) {
+  /* The two scrolling columns leave the action buttons outside both lists. */
+  .cabinet:has(.field[data-mode="setup"]) {
+    width: min(900px, calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right)));
   }
+  .plan-panel { --gutter: 12px; overflow: hidden; }
+  #plan-form {
+    display: grid; height: 100%; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto auto; gap: 6px 16px; padding-block: 6px;
+  }
+  .pool-library { display: flex; flex-direction: column; grid-row: 1 / 3; min-height: 0; }
+  .plan-panel h2 { font-size: 1.16rem; }
+  .pool-tabs button { font-size: .78rem; }
+  .bank-view { min-height: 0; display: flex; flex-direction: column; }
+  .bank-view p { margin-block: 6px; }
+  .bank-scroll, #stage-options { height: auto; overflow: auto; min-height: 0; }
+  #pattern-options { grid-auto-rows: minmax(49px, max-content); }
+  #pattern-options button { padding: 5px 6px; font-size: .77rem; gap: 2px; }
+  #pattern-options small span { word-spacing: -.28em; }
+  .pool-selection {
+    display: block; min-height: 0; padding: 4px; margin: 0 -4px; overflow: auto;
+    scrollbar-width: thin; scrollbar-color: #756a95 transparent;
+  }
+  .pool-selection > .pool-entry { margin-block: 0 3px; }
+  .pool-selection .pool-chips { max-height: none; overflow: visible; }
+  .pool-footer { position: static; margin: 0; grid-area: 2 / 2 / 4 / 3; background: none; padding: 0; }
+  .pool-footer::before { display: none; }
+  .pool-footer .actions { grid-template-columns: 1.15fr 1fr; gap: 6px; }
+  .pool-footer .actions button { font-size: .78rem; padding: 4px; }
+  .pool-source { grid-area: 3 / 1; }
+  /* Don't inherit scroll offsets from focus changes in the wider word picker. */
+  .with-keyboard .field { overflow: clip; }
 }
 @media (max-width: 560px) {
   .cabinet.with-keyboard { width: 100%; height: 100svh; gap: 0; }
@@ -523,7 +604,6 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 #course-return.result-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .overlay-card:has(.result-link) #start { background: #282443; box-shadow: none; color: var(--ink); border-color: var(--line); }
 .overlay-card:has(.result-link) .keys { display: none; }
-.overlay-card .actions #sound:not(:first-child) { padding-inline: 6px; }
 .review li { overflow-wrap: anywhere; max-width: 100%; }
 .review ul { max-height: min(26svh, 180px); overflow-y: auto; }
 #rescue-result { color:var(--ice); font-weight:650; }
@@ -546,9 +626,6 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
 }
 @media (prefers-reduced-motion:reduce) { .shield-return {animation:shield-fade .85s linear both;} }
 @keyframes shield-fade {from{opacity:1}to{opacity:0}}
-#speech-mode[aria-pressed="true"] { color: var(--ice); }
-#speech-mode[aria-pressed="true"]::before { content: "✓ "; }
-#speech-mode small { color: var(--lilac); font-size: .65rem; }
 .overlay .voice-note { font-size: .77rem; line-height: 1.5; margin: 6px 0 0; color: var(--lilac); }
 .cabinet.voice-mode .bottom .tools { display: flex; }
 .voice-pad { text-align: center; }
@@ -590,6 +667,17 @@ kbd { font: .69rem var(--mono); color: #e1dbee; }
   .touch-letters button { min-height: clamp(44px,14svh,60px); font-size: 18px; }
   .touch-letters .touch-action { font-size: .72rem; }
   .with-keyboard .setup-actions { margin-top: 4px; gap: 10px; }
+}
+@media (min-width: 561px) and (min-height: 800px) {
+  body { align-items: center; }
+}
+@media (min-width: 561px) and (min-height: 900px) and (orientation: portrait) {
+  .cabinet:not(.with-keyboard) { width: min(calc(100% - 32px), 650px, calc(70svh - 100px)); }
+  .cabinet:not(.with-keyboard) .field { height: min(975px, calc(100svh - 54px)); }
+  .title-menu h1 { font-size: min(8svh, 12vw, 82px); }
+  .title-menu #start, .title-menu #configure { min-height: 62px; }
+  .menu-settings button { font-size: .97rem; min-height: 48px; padding: 8px; }
+  .title-menu .menu-controls { row-gap: 16px; }
 }
 </style>
 <!-- Offline English word forms. Adapted from Simple English Wiktionary contributors
@@ -6890,10 +6978,17 @@ information, grouped variants and supplied original short Chinese sense labels. 
     <section class="overlay" id="overlay" aria-labelledby="title">
       <div class="overlay-card">
         <div class="overlay-heading">
+          <svg class="flight-mark" viewBox="0 0 260 36" aria-hidden="true">
+            <path fill="none" stroke="currentColor" opacity=".5" d="M0 21h80l6 6h24m40 0h24l6-6h80M54 16h43l7 6h6m40 0h6l7-6h43"/>
+            <path fill="currentColor" d="M130 1l17 31-17-10-17 10zM108 12l-11 0 12 8 7 0zm44 0 11 0-12 8-7 0z"/>
+            <path fill="#272047" d="M130 11l6 12-6-4-6 4z"/>
+            <path fill="#f7ebff" d="M130 25l4 5-4 5-4-5z"/>
+          </svg>
           <h1 id="title" tabindex="-1">过去式<span>拦截</span></h1>
-          <p id="description">看原形，打出过去式。<br>每打对一个字母，就开一枪。</p>
+          <p id="description">看原形，拼过去式。每拼对一个字母就开火。</p>
           <p class="practice-summary" id="practice-summary" hidden></p>
         </div>
+        <div class="runway" aria-hidden="true"></div>
         <div id="result" hidden>
           <div class="totals">
             <div><span>得分</span><b id="final-score">0</b></div>
@@ -6912,12 +7007,14 @@ information, grouped variants and supplied original short Chinese sense labels. 
             <button type="button" class="primary" id="start" disabled>载入中…</button>
             <button type="button" id="retry" hidden>再练这些词</button>
             <button type="button" id="end-sortie" hidden>结束本局</button>
-            <button type="button" id="sound" aria-pressed="true"><span class="sound-icon" aria-hidden="true"></span><span id="sound-label">声音开</span></button>
           </div>
           <div class="setup-actions" id="setup-actions">
-            <button type="button" id="configure">自选词</button>
-            <button type="button" id="touch-mode" aria-pressed="false">屏幕键盘</button>
-            <button type="button" id="speech-mode" aria-pressed="false">语音拼写 <small>实验</small></button>
+            <button type="button" id="configure"><svg viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M2 5h3m4 0h9M2 15h9m4 0h3"/><circle cx="7" cy="5" r="2.3"/><circle cx="13" cy="15" r="2.3"/></svg>自选词</button>
+            <div class="menu-settings">
+              <button type="button" id="sound" aria-pressed="true" aria-label="声音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="if-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="if-off" d="M16 9l6 6m0-6-6 6"/></svg><span id="sound-label">声音开</span></button>
+              <button type="button" id="touch-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="15" rx="3"/><path d="M5 9h.5M9 9h.5M13 9h.5M17 9h.5M6 12h.5M10 12h.5M14 12h.5M18 12h.5M8 16h8"/></svg>屏幕键盘</button>
+              <button type="button" id="speech-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0014 0m-7 7v4m-3 0h6"/></svg>语音拼写<small>实验</small></button>
+            </div>
             <button type="button" id="use-free-play" hidden>自由练习</button>
           </div>
           <a id="course-return" hidden>返回课程</a>
@@ -6928,37 +7025,41 @@ information, grouped variants and supplied original short Chinese sense labels. 
     </section>
     <section class="plan-panel" id="plan-panel" aria-labelledby="plan-title" hidden>
       <form id="plan-form" novalidate>
-        <div class="pool-top">
-          <h2 id="plan-title" tabindex="-1">自选词练习</h2>
-          <button class="plan-back" type="button" id="plan-back">← 返回</button>
+        <div class="pool-library">
+          <div class="pool-top">
+            <h2 id="plan-title" tabindex="-1">自选词练习</h2>
+            <button class="plan-back" type="button" id="plan-back">← 返回</button>
+          </div>
+          <div class="pool-tabs" role="group" aria-label="选词方式">
+            <button type="button" aria-pressed="true" aria-controls="pool-stages">按学段</button>
+            <button type="button" aria-pressed="false" aria-controls="pool-patterns">按变化规律</button>
+            <button type="button" aria-pressed="false" aria-controls="pool-alphabet">A–Z</button>
+          </div>
+          <div id="pool-stages" class="bank-view">
+            <p>点选一张词表，替换当前所选</p>
+            <div id="stage-options"></div>
+          </div>
+          <div id="pool-patterns" class="bank-view" hidden>
+            <p>上下滑动选组，可以混合练习</p>
+            <div id="pattern-options" class="bank-scroll"></div>
+          </div>
+          <div id="pool-alphabet" class="bank-view" hidden>
+            <p>点选单词，再点一次移除</p>
+            <div id="plan-bank-words" class="bank-scroll" aria-label="词库"></div>
+          </div>
         </div>
-        <div class="pool-tabs" role="group" aria-label="选词方式">
-          <button type="button" aria-pressed="true" aria-controls="pool-stages">按学段</button>
-          <button type="button" aria-pressed="false" aria-controls="pool-patterns">按变化规律</button>
-          <button type="button" aria-pressed="false" aria-controls="pool-alphabet">A–Z</button>
+        <div class="pool-selection">
+          <div class="pool-entry">
+            <textarea id="plan-text" rows="1" lang="en" aria-label="输入或粘贴动词原形，以逗号、空格或换行分隔" placeholder="输入或粘贴原形，如 go, visit" autocapitalize="none" autocomplete="off" spellcheck="false"></textarea>
+            <button type="button" id="add-words">加入</button>
+          </div>
+          <div id="plan-issues"></div>
+          <div class="pool-review">
+            <h3 class="pool-heading" id="pool-count" aria-live="polite">已选 0 个词</h3>
+            <button type="button" id="pool-clear" hidden>清空</button>
+          </div>
+          <div id="plan-selected" class="pool-chips"></div>
         </div>
-        <div id="pool-stages" class="bank-view">
-          <p>点选一张词表，替换当前所选</p>
-          <div id="stage-options"></div>
-        </div>
-        <div id="pool-patterns" class="bank-view" hidden>
-          <p>上下滑动选组，可以混合练习</p>
-          <div id="pattern-options" class="bank-scroll"></div>
-        </div>
-        <div id="pool-alphabet" class="bank-view" hidden>
-          <p>点选单词，再点一次移除</p>
-          <div id="plan-bank-words" class="bank-scroll" aria-label="词库"></div>
-        </div>
-        <div class="pool-entry">
-          <textarea id="plan-text" rows="1" lang="en" aria-label="输入或粘贴动词原形，以逗号、空格或换行分隔" placeholder="粘贴动词原形，如 go, visit, lie" autocapitalize="none" autocomplete="off" spellcheck="false"></textarea>
-          <button type="button" id="add-words">加入</button>
-        </div>
-        <div id="plan-issues"></div>
-        <div class="pool-review">
-          <h3 class="pool-heading" id="pool-count" aria-live="polite">已选 0 个词</h3>
-          <button type="button" id="pool-clear" hidden>清空</button>
-        </div>
-        <div id="plan-selected" class="pool-chips"></div>
         <div class="pool-footer">
           <p id="plan-feedback" role="status"></p>
           <div class="actions">
@@ -7298,6 +7399,7 @@ function setMode(next) {
   speech.sync();
   if (canSetup) showPlanSummary();
   else if (!titleDeparture) byId("practice-summary").hidden = true;
+  if (next === "ready") measureDeck();
   if (playing || launching) clearFocus();
   syncMusic();
 }
@@ -7442,6 +7544,7 @@ function openPlan(keepDraft = false) {
   renderPool();
   setMode("setup");
   byId("plan-panel").scrollTop = 0;
+  byId("plan-form").querySelector(".pool-selection").scrollTop = 0;
   byId("plan-selected").scrollTop = 0;
   byId("plan-title").focus({ preventScroll: true });
 }
@@ -7574,7 +7677,9 @@ function renderPool() {
     const existing = cards.get(base);
     return existing?.dataset.kind === issue.kind ? existing : issueCard(base, issue);
   }));
-  byId("pool-count").textContent = draftWords.size ? "已选 " + poolSummary([...draftWords.values()]) : "已选 0 个词";
+  const count = draftWords.size;
+  const waves = count ? makeWavePlan([...draftWords.values()]).length : 0;
+  byId("pool-count").textContent = "已选 " + count + " 个词" + (count ? " · " + waves + " 波" : "");
   byId("pool-clear").hidden = !draftWords.size && !draftIssues.size && !planText.value.trim();
   const chips = Array.from(draftWords, ([base, [, forms, meaning]]) => {
     const label = (meaning ? base + "（" + meaning + "）" : base) + " → " + forms.join(" / ");
@@ -7591,8 +7696,9 @@ function renderPool() {
   });
   byId("plan-selected").replaceChildren(...chips);
   markBankSelections();
-  byId("plan-start").textContent = draftIssues.size && draftWords.size
-    ? "用已选的 " + draftWords.size + " 个词开始" : "开始这局";
+  byId("plan-start").textContent = draftIssues.size && count
+    ? "只练已选 " + count + " 词"
+    : count ? "开始 · " + count + " 词 / " + waves + " 波" : "开始这局";
   byId("make-link").textContent = draftIssues.size ? "确认剩余 " + draftIssues.size + " 词" : "生成练习链接";
 }
 
@@ -8362,8 +8468,78 @@ function drawApproach(now, drive) {
   ctx.restore();
 }
 
+const lane = document.querySelector(".runway");
+const deck = { y: H * .56, size: 0, sx: 1, sy: 1 };
+function measureDeck() {
+  if (mode !== "ready" || !field.clientWidth || !field.clientHeight) return;
+  const area = lane.getBoundingClientRect();
+  deck.sx = W / field.clientWidth;
+  deck.sy = H / field.clientHeight;
+  deck.y = (area.top - field.getBoundingClientRect().top - field.clientTop + area.height * .49) * deck.sy;
+  deck.size = Math.min(area.height * .45, area.width * .39, Math.max(139, area.width * .32));
+}
 function titleShipY() {
-  return H * .60 + (reduced.matches ? 0 : Math.sin(time * 1.8) * 3);
+  return deck.y + (reduced.matches ? 0 : Math.sin(time * 1.8) * 3);
+}
+
+// Draw these instruments in screen pixels so circles remain round on tall phones.
+function drawDeck(now) {
+  const radius = deck.size;
+  if (radius < 30) return;
+  const beat = reduced.matches ? 0 : now;
+  ctx.save();
+  ctx.translate(ship.x,deck.y);
+  ctx.scale(deck.sx,deck.sy);
+  ctx.scale(radius/110,radius/110);
+  const glow = ctx.createRadialGradient(0,5,8,0,8,116);
+  glow.addColorStop(0,"#92b7ff52");
+  glow.addColorStop(.5,"#5962cd28");
+  glow.addColorStop(1,"#636ac000");
+  ctx.fillStyle = glow;
+  ctx.fillRect(-117,-110,234,234);
+  function arc(r, a, b, width, ink) {
+    ctx.strokeStyle = ink; ctx.lineWidth = width;
+    ctx.beginPath(); ctx.arc(0,0,r,a,b); ctx.stroke();
+  }
+  const pi = Math.PI;
+  if (radius > 52) {
+    arc(83,0,pi*2,1,"#a1aafa47");
+    arc(96,0,pi*2,.8,"#98deff40");
+    for (let sign of [-1,1]) {
+      ctx.save(); ctx.scale(sign,1);
+      const wing = Math.min(171, (W/deck.sx/2 - 8)*110/radius);
+      ctx.strokeStyle = "#89dffd7d"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(88,0); ctx.lineTo(109,0); ctx.lineTo(119,-10); ctx.lineTo(wing,-10); ctx.stroke();
+      ctx.fillStyle = "#a2efff";
+      ctx.fillRect(107,-2,4,4);
+      for (let i = 0; i < 3; i++) ctx.fillRect(wing - i*5 - 2,-12,1.5,5);
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.rotate(beat*.09);
+    ctx.setLineDash([1.25,2*pi*89/120-1.25]);
+    arc(89,0,pi*2,5,"#b9c7ff65");
+    ctx.setLineDash([]);
+    for (let i=0; i<4; i++) {
+      ctx.rotate(pi/2);
+      arc(96,.17,.63,2.5,"#9eaeffb0");
+      arc(96,.67,.72,2.5,"#cbfffa");
+    }
+    ctx.restore();
+  }
+  for (let i = 0; i < 3; i++) {
+    const start = i*pi*2/3 - beat*.18;
+    arc(69,start,start+.8,1.45,"#a7f7ff8e");
+    arc(69,start+.85,start+1.95,1,"#9f96f057");
+  }
+  const y = (titleShipY()-deck.y)/deck.sy * 110/radius;
+  ctx.translate(0,y);
+  const jet = ctx.createLinearGradient(0,22,0,106);
+  jet.addColorStop(0,"#e0ffff");jet.addColorStop(.36,"#7ec8ffbe");jet.addColorStop(1,"#556eff00");
+  ctx.fillStyle=jet; ctx.shadowBlur=14; ctx.shadowColor="#68b2ff";
+  ctx.beginPath();ctx.moveTo(-5,30);ctx.lineTo(0,109);ctx.lineTo(5,30);ctx.fill();
+  image("player",0,0,105,0,1);
+  ctx.restore();
 }
 
 function drawWake(x, y, power) {
@@ -8390,8 +8566,9 @@ function drawFlight(now, drive) {
   }
   ctx.globalAlpha = 1;
   drawApproach(now, drive);
-  if (mode === "ready" || mode === "boot") {
-    const y = mode === "ready" ? titleShipY() : state.launchFromY;
+  if (mode === "ready") return drawDeck(now);
+  if (mode === "boot") {
+    const y = state.launchFromY;
     drawWake(ship.x, y, .25);
     image("player", ship.x, y, 59, 0, .91);
     return;
@@ -8925,6 +9102,10 @@ const speech = (() => {
 })();
 
 new ResizeObserver(resize).observe(field);
+const deckObserver = new ResizeObserver(measureDeck);
+for (const panel of [lane, overlay.querySelector(".overlay-heading"), overlay.querySelector(".menu-controls")]) {
+  deckObserver.observe(panel);
+}
 const unresolvedImport = restorePool();
 setMode("ready");
 start.textContent = "开始拦截";
